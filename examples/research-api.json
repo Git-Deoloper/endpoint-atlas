@@ -1,0 +1,16 @@
+{
+  "openapi": "3.1.0",
+  "info": { "title": "Research API", "version": "1.0.0", "description": "A fictional API for exploring Endpoint Atlas. Run npm run mock to try the generated requests locally. No AI model is called." },
+  "servers": [{ "url": "http://127.0.0.1:4400" }],
+  "paths": {
+    "/health": { "get": { "tags": ["System"], "summary": "Check service health", "responses": { "200": { "description": "Service is ready", "content": { "application/json": { "example": { "status": "ok", "mode": "fixture" } } } } } } },
+    "/models": { "get": { "tags": ["Models"], "summary": "Browse example models", "description": "Returns fictional model metadata, not current provider pricing or availability.", "parameters": [{ "name": "limit", "in": "query", "schema": { "type": "integer", "default": 10 } }], "responses": { "200": { "description": "Model list", "content": { "application/json": { "example": { "data": [{ "id": "atlas-small", "local": true }] } } } } } } },
+    "/models/{modelId}": { "parameters": [{ "$ref": "#/components/parameters/ModelId" }], "get": { "tags": ["Models"], "summary": "Inspect one example model", "responses": { "200": { "description": "Model details" }, "404": { "description": "Model not found" } } } },
+    "/research/search": { "get": { "tags": ["Research"], "summary": "Search fixture research notes", "parameters": [{ "name": "q", "in": "query", "required": true, "example": "agent evaluation", "schema": { "type": "string" } }], "responses": { "200": { "description": "Matching fictional notes" } } } },
+    "/research/notes": { "post": { "tags": ["Research"], "summary": "Validate a research note", "description": "The mock echoes a validated note. Nothing is persisted.", "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Note" } } } }, "responses": { "201": { "description": "Validated note returned" }, "400": { "description": "Invalid JSON or title" } } } }
+  },
+  "components": {
+    "parameters": { "ModelId": { "name": "modelId", "in": "path", "required": true, "example": "atlas-small", "schema": { "type": "string" } } },
+    "schemas": { "Note": { "type": "object", "required": ["title"], "properties": { "title": { "type": "string", "example": "Reproduce the baseline" }, "tags": { "type": "array", "items": { "type": "string", "example": "evaluation" } }, "reviewed": { "type": "boolean", "default": false } } } }
+  }
+}

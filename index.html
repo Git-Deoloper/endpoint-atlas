@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="A local OpenAPI workspace. Explore endpoints and prepare cURL, JavaScript, and Python requests without uploading your specification.">
+  <meta name="theme-color" content="#101524"><title>Endpoint Atlas — APIs, in focus</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#workspace">Skip to workspace</a>
+  <header class="topbar"><a class="brand" href="./"><img src="assets/icon.svg" width="36" height="36" alt=""><span>endpoint<span class="brand-light">atlas</span></span></a><span class="edition">BY CANTALOPAPPS</span><div class="top-actions"><button id="sample" class="quiet">Load example</button><button id="open" class="primary">Open OpenAPI JSON <span aria-hidden="true">↗</span></button><input id="file" type="file" accept=".json,application/json" hidden></div></header>
+  <main>
+    <section class="intro"><div><p class="eyebrow"><span class="live-dot"></span> YOUR API, YOUR WORKSPACE</p><h1>Every endpoint.<br><span>In focus.</span></h1><p class="intro-copy">Explore the contract. Shape the request.<br>Keep your specification on your device.</p></div><div class="intro-note"><span class="orbit" aria-hidden="true">{ / }</span><p>OpenAPI 3.0 & 3.1 JSON<br><strong>No account. No uploads.</strong></p><small>Request examples are generated locally.<br>This workspace never sends API requests.</small></div></section>
+    <div id="notice" role="status" aria-live="polite"></div>
+    <section id="workspace" class="workspace" aria-label="API workspace">
+      <aside class="sidebar"><div class="spec-heading"><p class="eyebrow">OPEN SPECIFICATION</p><h2 id="spec-title">Loading example…</h2><div class="meta"><span id="version"></span><span id="count"></span></div></div><label class="search-label" for="search">Find an endpoint</label><input id="search" type="search" placeholder="Search paths, tags, descriptions…"><label class="search-label" for="method">HTTP method</label><select id="method"><option value="">All methods</option><option>GET</option><option>POST</option><option>PUT</option><option>PATCH</option><option>DELETE</option><option>HEAD</option><option>OPTIONS</option><option>TRACE</option></select><nav id="endpoints" aria-label="Endpoints"></nav><p class="sidebar-note">The bundled Research API is fictional.<br>Try its fixtures with <code>npm run mock</code>.</p></aside>
+      <div class="detail" id="detail"><div class="operation-heading"><div class="method-path"><span id="verb" class="verb"></span><code id="path"></code></div><h2 id="summary"></h2><p id="description"></p><div id="tags" class="tags"></div></div>
+        <div class="builder"><div class="section-label"><span>01</span><h3>Build your request</h3></div><label for="server">Server URL</label><input id="server" type="url" spellcheck="false" placeholder="https://api.example.com/v1"><div id="parameters"></div><div id="body-wrap"><label for="body">JSON request body <small>Generated examples may need editing to meet schema constraints.</small></label><textarea id="body" rows="8" spellcheck="false"></textarea></div><p id="auth-note" class="callout" hidden>This operation declares authentication. Add the required credentials in your own environment before running an example.</p><p id="request-error" class="error" role="status"></p></div>
+        <div class="output"><div class="section-label"><span>02</span><h3>Take it to your terminal</h3><button id="download" class="quiet small">Export request JSON</button></div><div class="codebar"><div class="tabs" role="group" aria-label="Example language"><button data-language="curl" aria-pressed="true">cURL</button><button data-language="javascript" aria-pressed="false">JavaScript</button><button data-language="python" aria-pressed="false">Python</button></div><button id="copy" class="quiet small">Copy code</button></div><pre><code id="code"></code></pre><p class="output-note">Inspect before running. Exported requests include the values you enter. No credentials are added automatically.</p></div>
+        <div class="responses"><div class="section-label"><span>03</span><h3>Documented responses</h3></div><div id="responses"></div></div>
+      </div>
+    </section>
+  </main><footer><span>Small tools. Clearer work.</span><a href="https://github.com/Git-Deoloper/endpoint-atlas">Source & documentation ↗</a><span>Endpoint Atlas · v0.1</span></footer>
+  <script type="module" src="src/app.mjs"></script>
+</body>
+</html>
